@@ -34659,6 +34659,9 @@
                     "type": "boolean",
                     "const": true
                   },
+                  "sendDraft": {
+                    "type": "string"
+                  },
                   "declines": {
                     "type": "boolean",
                     "const": true
@@ -36624,6 +36627,9 @@
                       "type": "boolean",
                       "const": true
                     },
+                    "sendDraft": {
+                      "type": "string"
+                    },
                     "declines": {
                       "type": "boolean",
                       "const": true
@@ -37461,6 +37467,9 @@
                     "critique": {
                       "type": "boolean",
                       "const": true
+                    },
+                    "sendDraft": {
+                      "type": "string"
                     },
                     "declines": {
                       "type": "boolean",
@@ -41608,6 +41617,9 @@
                       "type": "boolean",
                       "const": true
                     },
+                    "sendDraft": {
+                      "type": "string"
+                    },
                     "declines": {
                       "type": "boolean",
                       "const": true
@@ -43548,6 +43560,9 @@
                 "critique": {
                   "type": "boolean",
                   "const": true
+                },
+                "sendDraft": {
+                  "type": "string"
                 },
                 "declines": {
                   "type": "boolean",
@@ -172442,6 +172457,9 @@
                   "critique": {
                     "type": "boolean",
                     "const": true
+                  },
+                  "sendDraft": {
+                    "type": "string"
                   },
                   "declines": {
                     "type": "boolean",
