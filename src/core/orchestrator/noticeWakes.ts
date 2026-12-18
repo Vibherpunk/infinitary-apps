@@ -24,6 +24,7 @@ import {
   overrideTakenBackWords,
   standingOverrideWords,
 } from "@shared/holds";
+import { type LeftoversReport, leftoversKept, leftoversParts } from "@shared/leftoverPrograms";
 import type { PanelFailingRead } from "@shared/personal/manifest";
 import type { PlanCritiqueFinding } from "@shared/planCritique";
 import { formatDurationShort } from "@shared/quotaSignals";
@@ -349,6 +350,20 @@ export type NoticeFacts =
       kept?: { sha: string; ref: string };
       /** The task now runs on the computer whose repository holds that ref. */
       here: boolean;
+    }
+  | {
+      /**
+       * The task left a computer that runs work while still open, as a move
+       * off it does, and the close of its conversation there ran its stops,
+       * ended programs or left a kept job running (docs/leftover-programs.md,
+       * "A job the captain asked to keep"). Guidance for the next turn, told
+       * once per close.
+       */
+      kind: "left-computer-leftovers";
+      /** The computer, as Devices names it. */
+      computer: string;
+      /** What the close there did, as its timeline line names it. */
+      leftovers: LeftoversReport;
     }
   | {
       /**
@@ -967,6 +982,7 @@ export const NOTICE_WORDS: KindWords<NoticeFacts> = {
   "batch-stalled": (facts) => renderBatchStalled(facts),
   "batch-no-checks": (facts) => renderBatchNoChecks(facts),
   "away-copy-kept": (facts) => awayCopyKeptWords(facts),
+  "left-computer-leftovers": (facts) => leftComputerWords(facts),
   "work-handed-over": ({ running }) =>
     // i18n-exempt: a notice served to a crewmate, never shown to a person
     `Your first mate moved to the computer your task already ran on and took over the work that computer ran for it. Your conversation reopened here as it was. Your working copy stays at the same path, and your evidence, your card bodies and your handed files were moved into the folders your instructions name now. Paths in your earlier messages that name your task's folders name the old ones, so use the ones your instructions name now. ${running ? "Your turn was under way when the work was handed over, and it stopped where nothing was lost: read your task's record, then carry on from where it stopped." : "Keep working without restarting; this notice changes nothing else."}`,
@@ -1013,6 +1029,40 @@ export const NOTICE_WORDS: KindWords<NoticeFacts> = {
   "seat-moved": (facts) => renderSeatMoved(facts),
   "model-unasked": (facts) => renderModelUnasked(facts),
 };
+
+/** What a crewmate is told once the close on a computer its open task left did something there. */
+function leftComputerWords(
+  facts: Extract<NoticeFacts, { kind: "left-computer-leftovers" }>,
+): string {
+  const { computer, leftovers } = facts;
+  const kept = leftovers.kept ?? [];
+  const ended =
+    leftovers.stops.some((stop) => stop.outcome === "ran") ||
+    leftovers.programs.some((program) => program.outcome !== "survived");
+  const left = leftoversKept(leftovers);
+  const stayed = left.stops.length > 0 || left.programs.length > 0;
+  const one = kept.length === 1;
+  // i18n-exempt: a notice served to a crewmate, never shown to a person
+  return [
+    `Your task no longer runs on ${computer}, and the app closed its conversation there: ${leftoversParts(leftovers).join("; ")}.`,
+    ...(ended
+      ? [
+          "Nothing that stopped there starts again for you: if your work still needs it, such as a server, start it where your task runs now and register its stop there.",
+        ]
+      : []),
+    ...(stayed
+      ? [
+          `What did not stop stays on ${computer} for a cleanup look the captain chooses; leave it alone.`,
+        ]
+      : []),
+    ...(kept.length > 0
+      ? [
+          `${one ? "The job" : "The jobs"} the captain asked you to keep ${one ? "keeps" : "keep"} running on ${computer} and ${one ? "is" : "are"} listed under Kept running, so do not set ${one ? "it" : "them"} up again; your task's close decides ${one ? "it" : "them"} as it decides any job you keep.`,
+        ]
+      : []),
+    "Keep working without restarting; this notice changes nothing else.",
+  ].join(" ");
+}
 
 /** What a crewmate is told once a computer its task moved off while out of reach is back. */
 function awayCopyKeptWords(facts: Extract<NoticeFacts, { kind: "away-copy-kept" }>): string {

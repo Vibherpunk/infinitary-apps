@@ -1225,3 +1225,10 @@ A migration adds two tables to `firstmate.db` (`addCardLinks`, `src/core/cardLin
 The record is copied whole to the captain's standby computers, so a link's keys travel only to their own computers.
 An older build refuses the profile, because its migration history names a migration it does not know ("Before services start").
 No published view reads the tables; undoing the migration drops both and removes its history row.
+
+## A kept job its task's close decides
+
+A job a task left running on a computer that runs work while still open, as after a move off it, is saved in `kept/jobs.json` beside the task folders with the optional `untilClose: true` (`KeptJobs`, `src/core/tasks/keptJobs.ts`, its one writer; docs/leftover-programs.md, "A job the captain asked to keep").
+The task's close takes the field off, hands the job to the task that carries its work on, or removes the job; a job saved before it has none and reads as before.
+An older build's schema strips the field on read, so it lists the job under Kept running as any kept job, its Remove still works, and its task's close leaves it running; its next write of the file drops the field.
+The format revision stays at 1.

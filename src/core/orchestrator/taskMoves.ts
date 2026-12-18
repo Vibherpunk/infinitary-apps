@@ -4,6 +4,7 @@ import { basename, dirname, isAbsolute, join, normalize, sep } from "node:path";
 import { preparedPublicationRemote } from "@shared/contributions";
 import { HERE } from "@shared/deviceNames";
 import { englishOf, type SaidPart, said, saidPart } from "@shared/i18n/said";
+import type { LeftoversReport } from "@shared/leftoverPrograms";
 import { namesOffering, offeringKey, parseOfferingKey, type Slot } from "@shared/modelSlots";
 import type { ModelSwitch, ModelSwitchView, SwitchOptions } from "@shared/modelSwitch";
 import { AUTOMATIC_COMPUTER, type ComputerMove } from "@shared/placement";
@@ -1197,6 +1198,16 @@ export class TaskMoves {
       if (this.computerMoving.has(record.id)) continue;
       this.options.tasks.placement.setComputerMove(record.id, null);
     }
+  }
+
+  /** The close on a computer the open task left ran or kept something there (`PlacedCloses.closeThere`): its crewmate hears what, once per close. */
+  tellLeftComputer(taskId: string, deviceId: string, report: LeftoversReport, order: string): void {
+    const record = this.options.tasks.get(taskId);
+    if (!record || TaskService.isClosed(record)) return;
+    const computer = this.computerName(deviceId);
+    const facts = { kind: "left-computer-leftovers" as const, computer, leftovers: report };
+    const once = `left-computer-leftovers:${deviceId}:${order}`;
+    this.options.inbox.enqueueSteerOnce(record.id, { facts, once });
   }
 
   /**
