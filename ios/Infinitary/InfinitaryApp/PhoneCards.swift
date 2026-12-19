@@ -1503,8 +1503,7 @@ struct PhoneCardPane: View {
         .frame(minHeight: 44)
         .padding(.horizontal, PhoneTheme.space4)
         .contentShape(Rectangle())
-        // INF-3106 direction B: a tap on the card's head puts the keyboard away; the head's own buttons keep their taps.
-        .onTapGesture { if messageContext.keyboardUp { dismissPhoneKeyboard() } }
+
     }
 
     /// The rest of the head, which scrolls away with the body: the model and risk, the first mate's line, the title, the
@@ -1542,7 +1541,7 @@ struct PhoneCardPane: View {
         .padding(.horizontal, PhoneTheme.space4).padding(.bottom, PhoneTheme.space3)
         .contentShape(Rectangle())
         // INF-3106 direction B: tapping only while the keyboard is up, so the body's taps, such as Point at's, reach it.
-        .gesture(TapGesture().onEnded { dismissPhoneKeyboard() }, including: messageContext.keyboardUp ? .all : .subviews)
+        
     }
 
     /// The card's one minus, at the trailing end of its face's head and of its thread's head; Shift-Command-M presses
