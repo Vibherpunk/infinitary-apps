@@ -1803,6 +1803,7 @@
   "settingsLiveVoiceOpenaiKeyStoodIn": "OpenAI 拒絕了在這裡新增的金鑰。通話使用你已儲存的 OpenAI 連線。",
   "settingsLiveVoiceOpenaiKeyTitle": "新增用於即時語音的 OpenAI 金鑰",
   "settingsLiveVoicePaceFaster": "較快",
+  "settingsLiveVoicePaceLane": "語速設定對 {model} 不起作用：它的 Whisper 和 Qwen3-TTS 側車不支援語速設定。更慢或更快都不會改變它的朗讀。",
   "settingsLiveVoicePaceSlower": "較慢",
   "settingsLiveVoicePaceStandard": "標準",
   "settingsLiveVoicePaceWords": "{model} 不支援語速設定，因此語速是透過指示來要求，可能會有偏差。",

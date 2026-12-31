@@ -166,7 +166,10 @@ export function LiveVoiceStyle({
           {
             id: "pace-words",
             warn: false,
-            text: m.settingsLiveVoicePaceWords({ model: modelName }),
+            text:
+              pick.source === "vibherpunk"
+                ? m.settingsLiveVoicePaceLane({ model: modelName })
+                : m.settingsLiveVoicePaceWords({ model: modelName }),
           },
         ]
       : []),

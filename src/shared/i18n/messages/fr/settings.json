@@ -1879,6 +1879,7 @@
   "settingsLiveVoiceOpenaiKeyStoodIn": "OpenAI a refusé la clé ajoutée ici. Les appels utilisent votre connexion OpenAI enregistrée.",
   "settingsLiveVoiceOpenaiKeyTitle": "Ajouter une clé OpenAI pour la voix en direct",
   "settingsLiveVoicePaceFaster": "Plus rapide",
+  "settingsLiveVoicePaceLane": "Le débit n’est pas pris en compte sur {model} : ses services Whisper et Qwen3-TTS n’acceptent aucun réglage de vitesse. Plus lent ou plus rapide ne change rien à ce qu’il dit.",
   "settingsLiveVoicePaceSlower": "Plus lent",
   "settingsLiveVoicePaceStandard": "Standard",
   "settingsLiveVoicePaceWords": "{model} n’accepte aucun réglage de vitesse : le débit est donc demandé dans ses instructions et peut varier.",

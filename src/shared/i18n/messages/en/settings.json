@@ -1841,6 +1841,7 @@
   "settingsLiveVoiceOpenaiKeyStoodIn": "OpenAI refused the key added here. Calls use your saved OpenAI connection.",
   "settingsLiveVoiceOpenaiKeyTitle": "Add an OpenAI key for live voice",
   "settingsLiveVoicePaceFaster": "Faster",
+  "settingsLiveVoicePaceLane": "Pace is not honored on {model}: its Whisper and Qwen3-TTS sidecars take no speed setting. Slower or Faster changes nothing it says.",
   "settingsLiveVoicePaceSlower": "Slower",
   "settingsLiveVoicePaceStandard": "Standard",
   "settingsLiveVoicePaceWords": "{model} takes no speed setting, so the pace is asked for in its instructions and may drift.",

@@ -27,6 +27,7 @@ Each adapter puts a setting in its provider's own field where one exists (`Sessi
 | GPT-Live | `audio.output.voice` | in the instructions | no field; its speech eagerness stays `low` |
 | Gemini | `speechConfig` voice name | in the instructions | `END_SENSITIVITY_LOW` and `silenceDurationMs` 1,200 |
 | Nova Sonic | `voiceId` | in the instructions | `endpointingSensitivity` `LOW` (2 s; Standard is `MEDIUM`, 1.75 s) |
+| Vibherpunk Audio | none | shown but not honored (`settingsLiveVoicePaceLane`) | no field, as its row says |
 
 Pace words (`PACE_WORDS`,
 `src/core/prompts/liveVoiceCall.ts`) go in only away from Standard,

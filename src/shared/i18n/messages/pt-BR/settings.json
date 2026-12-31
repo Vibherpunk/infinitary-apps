@@ -1879,6 +1879,7 @@
   "settingsLiveVoiceOpenaiKeyStoodIn": "A OpenAI recusou a chave adicionada aqui. As ligações usam sua conexão salva com a OpenAI.",
   "settingsLiveVoiceOpenaiKeyTitle": "Adicionar uma chave da OpenAI para voz ao vivo",
   "settingsLiveVoicePaceFaster": "Mais rápido",
+  "settingsLiveVoicePaceLane": "O ritmo não vale para {model}: seus serviços auxiliares Whisper e Qwen3-TTS não aceitam ajuste de velocidade. Mais lento ou mais rápido não muda nada do que ele diz.",
   "settingsLiveVoicePaceSlower": "Mais lento",
   "settingsLiveVoicePaceStandard": "Padrão",
   "settingsLiveVoicePaceWords": "{model} não aceita ajuste de velocidade, então o ritmo é pedido nas instruções dele e pode variar.",

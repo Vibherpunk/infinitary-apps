@@ -1917,6 +1917,7 @@
   "settingsLiveVoiceOpenaiKeyStoodIn": "OpenAI отклонила ключ, добавленный здесь. Звонки идут через ваше сохранённое подключение к OpenAI.",
   "settingsLiveVoiceOpenaiKeyTitle": "Добавить ключ OpenAI для живого голоса",
   "settingsLiveVoicePaceFaster": "Быстрее",
+  "settingsLiveVoicePaceLane": "Темп не действует для {model}: её вспомогательные службы Whisper и Qwen3-TTS не принимают настройку скорости. Медленнее или быстрее ничего не меняет в том, что она говорит.",
   "settingsLiveVoicePaceSlower": "Медленнее",
   "settingsLiveVoicePaceStandard": "Стандартно",
   "settingsLiveVoicePaceWords": "Модель {model} не принимает настройку скорости, поэтому темп задаётся в её инструкциях и может сбиваться.",

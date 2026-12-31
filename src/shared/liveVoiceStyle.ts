@@ -226,8 +226,9 @@ export function liveVoiceStyleAbilities(pick: LiveVoicePick): LiveVoiceStyleAbil
     case "bedrock":
       return { speakers: NOVA_SPEAKERS, standard: "tiffany", pace: "words", wait: true };
     case "vibherpunk":
-      // The local lane's voice is fixed and its pace and wait are asked for
-      // in its instructions, as GPT-Live's are (docs/live-voice/vibherpunk-audio.md).
+      // The lane takes no speaker, speed or wait setting of its own: pace
+      // stays offered in How it sounds but is not honored by the sidecars,
+      // as its row's line says (docs/live-voice/vibherpunk-audio.md).
       return { speakers: [], standard: null, pace: "words", wait: false };
   }
 }

@@ -1803,6 +1803,7 @@
   "settingsLiveVoiceOpenaiKeyStoodIn": "OpenAI đã từ chối khóa thêm ở đây. Cuộc gọi dùng kết nối OpenAI đã lưu của bạn.",
   "settingsLiveVoiceOpenaiKeyTitle": "Thêm khóa OpenAI cho giọng nói trực tiếp",
   "settingsLiveVoicePaceFaster": "Nhanh hơn",
+  "settingsLiveVoicePaceLane": "Tốc độ không có hiệu lực trên {model}: các dịch vụ phụ Whisper và Qwen3-TTS của nó không nhận cài đặt tốc độ. Chậm hơn hay nhanh hơn đều không thay đổi gì trong những gì nó nói.",
   "settingsLiveVoicePaceSlower": "Chậm hơn",
   "settingsLiveVoicePaceStandard": "Chuẩn",
   "settingsLiveVoicePaceWords": "{model} không có cài đặt tốc độ, nên tốc độ nói được yêu cầu trong hướng dẫn của nó và có thể bị lệch.",

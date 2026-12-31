@@ -1917,6 +1917,7 @@
   "settingsLiveVoiceOpenaiKeyStoodIn": "OpenAI odmítla klíč přidaný zde. Hovory používají vaše uložené připojení k OpenAI.",
   "settingsLiveVoiceOpenaiKeyTitle": "Přidat klíč OpenAI pro živý hlas",
   "settingsLiveVoicePaceFaster": "Rychleji",
+  "settingsLiveVoicePaceLane": "Tempo se na {model} neuplatňuje: jeho postranní služby Whisper a Qwen3-TTS nepřijímají nastavení rychlosti. Pomalejší ani rychlejší nic na tom, co říká, nemění.",
   "settingsLiveVoicePaceSlower": "Pomaleji",
   "settingsLiveVoicePaceStandard": "Standardně",
   "settingsLiveVoicePaceWords": "Model {model} nepřijímá nastavení rychlosti, takže se o tempo žádá v jeho pokynech a může kolísat.",

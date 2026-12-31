@@ -1803,6 +1803,7 @@
   "settingsLiveVoiceOpenaiKeyStoodIn": "여기서 추가한 키를 OpenAI가 거부했어요. 통화에는 저장한 OpenAI 연결을 써요.",
   "settingsLiveVoiceOpenaiKeyTitle": "실시간 음성용 OpenAI 키 추가",
   "settingsLiveVoicePaceFaster": "빠르게",
+  "settingsLiveVoicePaceLane": "{model}에서는 속도가 적용되지 않아요. Whisper와 Qwen3-TTS 사이드카에 속도 설정이 없어서, 느리게나 빠르게 바꿔도 말하는 내용이 달라지지 않아요.",
   "settingsLiveVoicePaceSlower": "느리게",
   "settingsLiveVoicePaceStandard": "기본",
   "settingsLiveVoicePaceWords": "{model}에는 속도 설정이 없어서 말하는 속도를 지시로 요청해요. 그래서 속도가 달라질 수 있어요.",

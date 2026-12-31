@@ -1993,6 +1993,7 @@
   "settingsLiveVoiceOpenaiKeyStoodIn": "رفضت OpenAI المفتاح المضاف هنا. تستخدم المكالمات اتصالك المحفوظ بـ OpenAI.",
   "settingsLiveVoiceOpenaiKeyTitle": "إضافة مفتاح OpenAI للصوت المباشر",
   "settingsLiveVoicePaceFaster": "أسرع",
+  "settingsLiveVoicePaceLane": "لا يُطبَّق إعداد السرعة على {model}: فجهازا Whisper وQwen3-TTS الجانبيان لا يقبلان إعدادًا للسرعة. اختيار أبطأ أو أسرع لا يغيّر شيئًا مما يقوله.",
   "settingsLiveVoicePaceSlower": "أبطأ",
   "settingsLiveVoicePaceStandard": "قياسي",
   "settingsLiveVoicePaceWords": "لا يقبل {model} إعدادًا للسرعة، لذا تُطلب سرعة الكلام في تعليماته وقد تتغير.",

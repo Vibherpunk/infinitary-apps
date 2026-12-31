@@ -43,9 +43,12 @@ work, as GPT-Live does (`liveVoiceMoves`,
 (`docs/live-voice.md`, "On a call"), so buttons held for the click stay
 the click (`namesTurns` is absent).
 Its instructions carry the words a voice that calls no tool is told
-(`MARKING_INSTRUCTIONS`), its pace while away from Standard
-(`pacedSetup`), and the card note a question does not answer,
+(`MARKING_INSTRUCTIONS`), and the card note a question does not answer,
 as any call's would.
+Pace is offered in How it sounds but not honored here: the lane's
+Whisper and Qwen3-TTS sidecars take no speed setting, so Slower or
+Faster changes nothing the lane says (`liveVoiceStyleAbilities`,
+`settingsLiveVoicePaceLane`).
 
 A spoken request becomes one `work` request in the heard words and one
 session of its own; its result is spoken back, whole, with the answering
@@ -70,8 +73,9 @@ A view from before the lane reads the list without it
 
 **Hear it** speaks fixed words through the lane, as on any voice
 (`docs/live-voice/hear-it.md`).
-Style asks pace and wait in the lane's instructions, since it takes no
-speaker and no wait field (`liveVoiceStyleAbilities`,
+Style asks wait in the lane's instructions, since it takes no
+speaker and no wait field; pace is shown but not honored, as its
+row's line says (`liveVoiceStyleAbilities`,
 `src/shared/liveVoiceStyle.ts`).
 
 ## What leaves the computer

@@ -1841,6 +1841,7 @@
   "settingsLiveVoiceOpenaiKeyStoodIn": "OpenAI hat den hier hinzugefügten Schlüssel abgelehnt. Anrufe nutzen deine gespeicherte OpenAI-Verbindung.",
   "settingsLiveVoiceOpenaiKeyTitle": "OpenAI-Schlüssel für Live-Sprache hinzufügen",
   "settingsLiveVoicePaceFaster": "Schneller",
+  "settingsLiveVoicePaceLane": "Das Tempo gilt nicht für {model}: Seine Whisper- und Qwen3-TTS-Seitendienste nehmen keine Geschwindigkeitseinstellung an. Langsamer oder schneller ändert nichts an dem, was es sagt.",
   "settingsLiveVoicePaceSlower": "Langsamer",
   "settingsLiveVoicePaceStandard": "Standard",
   "settingsLiveVoicePaceWords": "{model} nimmt keine Einstellung für die Geschwindigkeit an, daher wird das Tempo in seinen Anweisungen erbeten und kann abweichen.",

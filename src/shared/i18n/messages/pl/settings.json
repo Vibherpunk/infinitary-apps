@@ -1917,6 +1917,7 @@
   "settingsLiveVoiceOpenaiKeyStoodIn": "OpenAI odrzuciło klucz dodany tutaj. Połączenia głosowe używają zapisanego połączenia z OpenAI.",
   "settingsLiveVoiceOpenaiKeyTitle": "Dodaj klucz OpenAI do głosu na żywo",
   "settingsLiveVoicePaceFaster": "Szybciej",
+  "settingsLiveVoicePaceLane": "Tempo nie działa w {model}: jego usługi poboczne Whisper i Qwen3-TTS nie przyjmują ustawienia szybkości. Wolniej ani szybciej nic nie zmienia w tym, co mówi.",
   "settingsLiveVoicePaceSlower": "Wolniej",
   "settingsLiveVoicePaceStandard": "Standardowo",
   "settingsLiveVoicePaceWords": "Model {model} nie przyjmuje ustawienia szybkości, więc o tempo prosi się w jego instrukcjach i może się ono zmieniać.",
