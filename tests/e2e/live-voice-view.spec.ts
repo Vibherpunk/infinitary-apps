@@ -194,7 +194,7 @@ test("another computer holds the same call with its own card, and loses it with 
           name: m.settingsLiveVoiceLine({ model: "Grok Voice", provider: "Grok" }),
         }),
       ).toHaveAttribute("aria-checked", "true");
-      await expect(group.locator("[data-live-voice-source]")).toHaveCount(5);
+      await expect(group.locator("[data-live-voice-source]")).toHaveCount(6);
       // A run on a chosen data folder offers no Secrets (docs/secrets.md), so Google says it
       // cannot keep a key here and offers no step; the other three each offer theirs.
       await expect

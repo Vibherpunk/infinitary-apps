@@ -204,7 +204,7 @@ Infinitary는 사람들이 공유하는 패널과 런북의 공개 목록인 Git
 ## 일등항해사와의 통화 {#calls-with-your-first-mate}
 
 통화하는 동안에는 말하는 목소리가 바로 컴퓨터 밖으로 전송돼요.
-선장님이 시작한 통화가 이어지는 동안에는 선장님이 하는 말, 앞에 있는 카드의 제목·내용·선택지, 열려 있는 모든 카드의 제목·작업 제목·작업 키, 일등항해사가 말로 한 답이 선장님 자신의 로그인이나 키로 선장님이 고른 실시간 음성 모델에 가요: Grok Voice는 xAI로, Gemini는 Google로, GPT-Live와 GPT-Realtime은 OpenAI로, Nova Sonic은 Amazon으로, 또는 OpenRouter로 가고 OpenRouter는 이를 xAI에 넘겨요.
+선장님이 시작한 통화가 이어지는 동안에는 선장님이 하는 말, 앞에 있는 카드의 제목·내용·선택지, 열려 있는 모든 카드의 제목·작업 제목·작업 키, 일등항해사가 말로 한 답이 선장님 자신의 로그인이나 키로 선장님이 고른 실시간 음성 모델에 가요: Grok Voice는 xAI로, Gemini는 Google로, GPT-Live와 GPT-Realtime은 OpenAI로, Nova Sonic은 Amazon으로, 또는 OpenRouter로 가고 OpenRouter는 이를 xAI에 넘겨요. Vibherpunk Audio 통화는 아무것도 밖에 보내지 않아요. 선장님의 말은 그 컴퓨터에 남고, 레인이 글로 바꿔 답을 읽어줘요.
 말만 하는 GPT-Live에는 열려 있는 카드 목록이 가지 않아요.
 모델을 고를 때도 짧은 테스트 통화를 한 번 거는데, 이때는 선장님의 목소리가 아니라 정해진 말을 보내요.
 목소리 설정의 **들어 보기**도 선장님의 목소리가 아니라 정해진 말을 보내고, 목소리와 말하는 속도마다 처음 한 번만 보내요.

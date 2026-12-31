@@ -66,3 +66,33 @@ it("shows a current view the whole list", async () => {
   const view = list({ source: "openai", model: live.model });
   expect(liveVoiceViewSchema.parse(await reads(view, ["live-voice-sources"]))).toEqual(view);
 });
+
+it("keeps a lane pick and its approval only for a view that knows the lane", async () => {
+  const voice = {
+    source: "vibherpunk",
+    model: "vibherpunk-audio-local",
+    name: "Vibherpunk Audio",
+  } as const;
+  const view: LiveVoiceView = {
+    pick: { source: voice.source, model: voice.model },
+    state: "ready",
+    models: [grok, voice],
+    geminiKey: "none",
+    approvals: { xai: 1, vibherpunk: 1 },
+    approvalVersion: 1,
+  };
+  // A view from before the lane reads its pick as none and keeps no trace of it.
+  const read = olderView.parse(await reads(view, []));
+  expect(read).toEqual({
+    pick: null,
+    state: "none",
+    models: [grok],
+    geminiKey: "none",
+    approvals: { xai: 1 },
+    approvalVersion: 1,
+  });
+  // A view that knows the lane reads the whole list, pick and approval.
+  expect(
+    liveVoiceViewSchema.parse(await reads(view, ["live-voice-sources", "live-voice-vibherpunk"])),
+  ).toEqual(view);
+});

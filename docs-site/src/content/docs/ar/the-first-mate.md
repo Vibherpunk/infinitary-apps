@@ -117,6 +117,7 @@ description: من هو نائب القبطان، وما الذي يفعله وم
 - **OpenAI**: GPT-Live وGPT-Realtime، مع مفتاح API لـ OpenAI تضيفه هناك، أو [API مخصصة](/ar/subscriptions-and-quota/#custom-api) تستخدم مفتاح OpenAI الخاص بك على `https://api.openai.com/v1`. لا يشملهما اشتراك Codex.
 - **Amazon Bedrock**: Nova 2.5 Sonic وNova 2 Sonic، مع تسجيل دخول إلى Amazon Bedrock يستخدم ملف تعريف AWS في منطقة يتوفر فيها Nova Sonic.
 - **OpenRouter**: Grok Voice عبر OpenRouter، مع تسجيل دخول إلى OpenRouter.
+- **هذا الحاسوب**: Vibherpunk Audio مع تشغيل الخادمين الجانبيين Whisper وQwen3-TTS. دون تكلفة إضافية، والمكالمة لا تغادر هذا الحاسوب أبدًا.
 
 يذكر كل صوت يمكنك اختياره ما يستطيع فعله في المكالمة ومن يدفع ثمنها.
 أما المزوّد الذي لا يمكنك استخدامه بعد فيذكر ما يحتاج إليه، ولماذا لا يُحتسب تسجيل دخول لديك بالفعل، ويعرض زرًا واحدًا يبدأ الخطوة: تسجيل دخول ضمن الذكاء، أو المفتاح الذي يحتاج إليه Google أو OpenAI.

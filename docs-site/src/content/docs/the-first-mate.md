@@ -117,6 +117,7 @@ It lists every provider Infinitary can hold a call through, whether or not you h
 - **OpenAI**: GPT-Live and GPT-Realtime, with an OpenAI API key you add there, or a [custom API](/subscriptions-and-quota/#custom-api) that uses your OpenAI key at `https://api.openai.com/v1`. A Codex subscription does not include them.
 - **Amazon Bedrock**: Nova 2.5 Sonic and Nova 2 Sonic, with an Amazon Bedrock sign-in that uses an AWS profile in a region Nova Sonic is served from.
 - **OpenRouter**: Grok Voice through OpenRouter, with an OpenRouter sign-in.
+- **This computer**: Vibherpunk Audio, with the Whisper and Qwen3-TTS sidecars running there. It costs nothing extra, and the call never leaves that computer.
 
 Each voice you can pick says what it can do on a call and who pays for it.
 A provider you cannot use yet says what it needs, why a sign-in you already have does not count, and has one button that starts the step: a sign-in in Intelligence, or the key Google or OpenAI needs.

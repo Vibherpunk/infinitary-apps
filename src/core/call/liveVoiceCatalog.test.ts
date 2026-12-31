@@ -153,6 +153,14 @@ it("lists every provider with only a Grok subscription, the other four locked wi
       reason: "no-account",
       voices: [{ model: "x-ai/grok-voice", name: "Grok Voice", moves: "full" }],
     },
+    {
+      // The local lane is unwired in this test, so it stays locked with
+      // no-account and still names its voice, as Settings shows it.
+      source: "vibherpunk",
+      state: "locked",
+      reason: "no-account",
+      voices: [{ model: "vibherpunk-audio-local", name: "Vibherpunk Audio", moves: "talks" }],
+    },
   ]);
 });
 
@@ -468,6 +476,14 @@ describe("every combination of sign-ins", () => {
       expect: "paused",
     },
   ];
+  /** The local lane stays unwired through the bounded check, so locked with no-account in every case. */
+  const VIBHERPUNK_STATES: State[] = [
+    {
+      label: "no lane",
+      set: () => {},
+      expect: "no-account",
+    },
+  ];
   /** The list as a window from before the catalog reads it: the same shape, strict, without `sources`. */
   const olderView = liveVoiceViewSchema.omit({ sources: true }).strict();
   const BEFORE = ["live-voice-sources", "live-voice-check-tried"];
@@ -482,8 +498,9 @@ describe("every combination of sign-ins", () => {
         for (const k of GEMINI_STATES)
           for (const o of OPENAI_STATES)
             for (const b of BEDROCK_STATES)
-              for (const r of OPENROUTER_STATES) {
-                const states = [g, k, o, b, r];
+              for (const r of OPENROUTER_STATES)
+                for (const v of VIBHERPUNK_STATES) {
+                  const states = [g, k, o, b, r, v];
                 for (const state of states) state.set();
                 const home = await listed();
                 const sources = home.catalog();

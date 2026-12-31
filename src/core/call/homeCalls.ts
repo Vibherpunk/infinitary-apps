@@ -15,6 +15,7 @@ import { type CallFirstMate, Calls, type CallsOptions } from "./calls";
 import { buildCallTraces, pruneCallTraces } from "./callTrace";
 import { GEMINI_API_URL, liveVoiceKeys } from "./liveVoiceKeys";
 import { LiveVoiceModels, type LiveVoiceModelsOptions } from "./liveVoiceModels";
+import { vibherpunkLane } from "./vibherpunkLane";
 import { openAiVoiceKey } from "./openAiVoiceKey";
 import { MOVE_BY_MS, MOVE_LOOK_MS } from "./quietSession";
 import { loadSpeechModel, type SpeechModel, speechModelPath } from "./speechDetector";
@@ -60,6 +61,8 @@ export function openHomeCalls(input: {
     | "liveVoiceOpenAiUrl"
     | "bedrockUrl"
     | "liveVoiceQuietMs"
+    | "vibherpunkAsrUrl"
+    | "vibherpunkTtsUrl"
   >;
 }): { liveVoice: LiveVoiceModels; voiceSamples: VoiceSamples; calls: Calls } {
   const stand = input.standIns;
@@ -120,6 +123,12 @@ export function openHomeCalls(input: {
         (await (await runtime(accountId, OPENROUTER_PROVIDER_ID)).getAuth(OPENROUTER_PROVIDER_ID))
           ?.auth.apiKey,
     },
+    // The local lane is wired on packaged runs from its loopback defaults;
+    // journeys point it at stand-ins. It probes loopback only, never the network.
+    vibherpunk: vibherpunkLane({
+      ...(stand.vibherpunkAsrUrl ? { asr: stand.vibherpunkAsrUrl } : {}),
+      ...(stand.vibherpunkTtsUrl ? { tts: stand.vibherpunkTtsUrl } : {}),
+    }),
     ...(stand.liveVoiceGrokUrl ? { grokUrl: stand.liveVoiceGrokUrl } : {}),
     ...(stand.liveVoiceQuietMs
       ? {

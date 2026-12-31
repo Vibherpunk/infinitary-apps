@@ -196,7 +196,7 @@ Voir [Une carte qui utilise votre caméra ou votre micro](/fr/cards-and-decision
 ## Les appels avec votre second {#calls-with-your-first-mate}
 
 Un appel envoie votre voix pendant que vous parlez.
-Pendant un appel que vous avez lancé, ce que vous dites, le titre, le texte et les choix de la carte devant vous, le titre, le titre de tâche et la clé de tâche de chacune de vos cartes ouvertes, ainsi que les réponses parlées de votre second, vont au modèle de voix en direct que vous avez choisi, avec votre propre connexion ou clé : à xAI pour Grok Voice, à Google pour Gemini, à OpenAI pour GPT-Live et GPT-Realtime, à Amazon pour Nova Sonic, ou à OpenRouter, qui les transmet à xAI.
+Pendant un appel que vous avez lancé, ce que vous dites, le titre, le texte et les choix de la carte devant vous, le titre, le titre de tâche et la clé de tâche de chacune de vos cartes ouvertes, ainsi que les réponses parlées de votre second, vont au modèle de voix en direct que vous avez choisi, avec votre propre connexion ou clé : à xAI pour Grok Voice, à Google pour Gemini, à OpenAI pour GPT-Live et GPT-Realtime, à Amazon pour Nova Sonic, ou à OpenRouter, qui les transmet à xAI. Un appel en Vibherpunk Audio n’envoie rien dehors : vos paroles restent sur cet ordinateur, où la piste les transforme en mots et lit les réponses à voix haute.
 GPT-Live, qui ne fait que parler, ne reçoit pas la liste de vos cartes ouvertes.
 Choisir un modèle passe aussi un court appel de test, qui envoie des mots fixes, pas votre voix.
 **Écouter**, dans les réglages de la voix, envoie aussi des mots fixes, pas votre voix, et seulement la première fois pour chaque voix et chaque débit.

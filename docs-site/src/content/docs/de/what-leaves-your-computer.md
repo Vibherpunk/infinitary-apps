@@ -196,7 +196,7 @@ Siehe [Eine Karte, die deine Kamera oder dein Mikrofon verwendet](/de/cards-and-
 ## Anrufe mit deinem ersten Offizier {#calls-with-your-first-mate}
 
 Ein Anruf sendet deine Stimme, während du sprichst.
-Während ein Anruf läuft, den du gestartet hast, gehen das, was du sagst, Titel, Text und Auswahlmöglichkeiten der Karte vor dir, Titel, Aufgabentitel und Aufgabenkürzel jeder deiner offenen Karten sowie die gesprochenen Antworten deines ersten Offiziers mit deiner eigenen Anmeldung oder deinem Schlüssel an das Live-Sprachmodell, das du gewählt hast: an xAI für Grok Voice, an Google für Gemini, an OpenAI für GPT-Live und GPT-Realtime, an Amazon für Nova Sonic oder an OpenRouter, das sie an xAI weitergibt.
+Während ein Anruf läuft, den du gestartet hast, gehen das, was du sagst, Titel, Text und Auswahlmöglichkeiten der Karte vor dir, Titel, Aufgabentitel und Aufgabenkürzel jeder deiner offenen Karten sowie die gesprochenen Antworten deines ersten Offiziers mit deiner eigenen Anmeldung oder deinem Schlüssel an das Live-Sprachmodell, das du gewählt hast: an xAI für Grok Voice, an Google für Gemini, an OpenAI für GPT-Live und GPT-Realtime, an Amazon für Nova Sonic oder an OpenRouter, das sie an xAI weitergibt. Ein Anruf auf Vibherpunk Audio sendet nichts hinaus: deine Worte bleiben auf deinem Computer, wo die Spur sie in Worte verwandelt und Antworten vorliest.
 GPT-Live, das nur spricht, bekommt keine Liste deiner offenen Karten.
 Beim Wählen eines Modells läuft außerdem ein kurzer Testanruf, der feste Worte sendet, nicht deine Stimme.
 Auch **Anhören** in den Einstellungen der Stimme sendet feste Worte, nicht deine Stimme, und nur beim ersten Mal für jede Stimme und jedes Tempo.

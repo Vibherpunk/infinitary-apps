@@ -20,12 +20,30 @@ export const voiceViewSchema = z.enum(["list", "stack", "conversation"]);
  * connection to OpenAI with a key, or an OpenRouter account. An older app knows only the
  * first two (`src/shared/contract-changes/live-voice-sources.md`).
  */
-export const LIVE_VOICE_SOURCES = ["xai", "gemini", "openai", "bedrock", "openrouter"] as const;
+export const LIVE_VOICE_SOURCES = [
+  "xai",
+  "gemini",
+  "openai",
+  "bedrock",
+  "openrouter",
+  "vibherpunk",
+] as const;
 export const liveVoiceSourceSchema = z.enum(LIVE_VOICE_SOURCES);
 export type LiveVoiceSource = z.infer<typeof liveVoiceSourceSchema>;
 
 /** The provider a Grok live voice model is listed through, as the accounts list names it. */
 export const LIVE_VOICE_GROK_PROVIDER = GROK_PROVIDER_ID;
+
+/**
+ * The local Vibherpunk Audio lane (docs/live-voice/vibherpunk-audio.md):
+ * the first mate computer's own Whisper ASR and Qwen3-TTS sidecars behind
+ * the Vibherpunk Audio lane. No sign-in or key; the lane is local.
+ */
+export const VIBHERPUNK_VOICE_MODEL = "vibherpunk-audio-local";
+// i18n-exempt: a product's own name
+export const VIBHERPUNK_VOICE_NAME = "Vibherpunk Audio";
+/** The usage record's provider for a call on the local lane. */
+export const VIBHERPUNK_PROVIDER_ID = "vibherpunk-audio";
 
 /**
  * Grok Voice, which xAI's model list leaves out, so the app's own adapter
@@ -93,6 +111,7 @@ export const liveVoiceSettingsSchema = z.strictObject({
     bedrock: z.number().int().positive().optional(),
     openai: z.number().int().positive().optional(),
     openrouter: z.number().int().positive().optional(),
+    vibherpunk: z.number().int().positive().optional(),
   }),
 });
 export type LiveVoiceSettings = z.infer<typeof liveVoiceSettingsSchema>;
@@ -132,6 +151,10 @@ export function liveVoiceMoves(pick: LiveVoicePick): LiveVoiceMoves {
     case "gemini":
     case "bedrock":
       return "answers";
+    case "vibherpunk":
+      // The local lane talks and marks when it needs work, as GPT-Live does:
+      // the first mate makes every move (docs/live-voice/vibherpunk-audio.md).
+      return "talks";
   }
 }
 
@@ -152,7 +175,7 @@ export const LIVE_VOICE_LIST_LOCKS = [
 
 /**
  * Why a source offers no voice, read only from typed facts the first mate's
- * computer holds about its sign-ins and keys:
+ * computer holds about its sign-ins, keys and the lane's sidecars:
  * - `no-account`: nothing signed in for it;
  * - `key-only`: a Grok API key, which Grok Voice does not take;
  * - `paused`: its sign-in or connection is turned off;
@@ -182,6 +205,8 @@ export const LIVE_VOICE_LOCKS = [
   "custom-address",
   "key-command",
   ...LIVE_VOICE_LIST_LOCKS,
+  // The local Vibherpunk Audio lane is not running on this computer.
+  "unreachable",
 ] as const;
 export const liveVoiceLockSchema = z.enum(LIVE_VOICE_LOCKS);
 export type LiveVoiceLock = z.infer<typeof liveVoiceLockSchema>;
@@ -399,6 +424,8 @@ const SOURCE_NAMES: Record<LiveVoiceSource, string> = {
   bedrock: "Amazon Bedrock",
   openai: "OpenAI",
   openrouter: "OpenRouter",
+  // i18n-exempt: the lane's own name
+  vibherpunk: "Vibherpunk Audio",
 };
 
 /** The provider's name a source shows. */
@@ -412,6 +439,7 @@ const COSTS: Record<LiveVoiceSource, () => string> = {
   bedrock: m.settingsLiveVoiceCostBedrock,
   openai: m.settingsLiveVoiceCostOpenai,
   openrouter: m.settingsLiveVoiceCostOpenrouter,
+  vibherpunk: m.settingsLiveVoiceCostVibherpunk,
 };
 
 /** The approval screen's three rows, Shared, Your choice and Cost, for a model. */
@@ -419,6 +447,12 @@ export function liveVoiceConsent(
   model: Pick<LiveVoiceModel, "source" | "name">,
 ): [string, string, string] {
   const words = { model: model.name, provider: liveVoiceSourceName(model.source) };
+  if (model.source === "vibherpunk")
+    return [
+      m.settingsLiveVoiceSharedVibherpunk(),
+      m.settingsLiveVoiceChoice(),
+      COSTS[model.source](),
+    ];
   return [
     model.source === "openrouter"
       ? m.settingsLiveVoiceSharedOpenrouter({ model: model.name })

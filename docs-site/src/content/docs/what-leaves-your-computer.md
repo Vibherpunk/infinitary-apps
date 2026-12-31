@@ -196,7 +196,7 @@ See [A card that uses your camera or microphone](/cards-and-decisions/#a-card-th
 ## Calls with your first mate
 
 A call sends your voice out as you speak.
-While a call you started is on, what you say, the title, words and choices of the card in front of you, the title, task title and task key of each of your open cards, and your first mate's spoken replies go to the live voice model you picked, with your own sign-in or key: to xAI for Grok Voice, Google for Gemini, OpenAI for GPT-Live and GPT-Realtime, Amazon for Nova Sonic, or OpenRouter, which passes them on to xAI.
+While a call you started is on, what you say, the title, words and choices of the card in front of you, the title, task title and task key of each of your open cards, and your first mate's spoken replies go to the live voice model you picked, with your own sign-in or key: to xAI for Grok Voice, Google for Gemini, OpenAI for GPT-Live and GPT-Realtime, Amazon for Nova Sonic, or OpenRouter, which passes them on to xAI. A call on Vibherpunk Audio sends nothing out: your words stay on your computer, where the lane turns them into words and reads replies aloud.
 GPT-Live, which only talks, gets no list of your open cards.
 Picking a model also holds one short test call, which sends fixed words, not your voice.
 **Hear it** in the voice's settings also sends fixed words, not your voice, and only the first time for each voice and pace.

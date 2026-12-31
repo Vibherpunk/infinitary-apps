@@ -117,6 +117,7 @@ A lista mostra todos os provedores pelos quais o Infinitary consegue manter uma 
 - **OpenAI**: o GPT-Live e o GPT-Realtime, com uma chave de API da OpenAI que você adiciona ali, ou uma [API personalizada](/pt-br/subscriptions-and-quota/#custom-api) que usa a sua chave da OpenAI em `https://api.openai.com/v1`. Uma assinatura do Codex não os inclui.
 - **Amazon Bedrock**: o Nova 2.5 Sonic e o Nova 2 Sonic, com um login do Amazon Bedrock que usa um perfil da AWS em uma região em que o Nova Sonic é oferecido.
 - **OpenRouter**: o Grok Voice pelo OpenRouter, com um login do OpenRouter.
+- **Este computador**: Vibherpunk Audio, com os serviços auxiliares Whisper e Qwen3-TTS em execução. Sem custo extra, e a ligação nunca sai desse computador.
 
 Cada voz que você pode escolher diz o que ela consegue fazer em uma ligação e quem paga por ela.
 Um provedor que você ainda não pode usar diz do que precisa, por que um login que você já tem não conta, e tem um botão que inicia o passo: um login em Inteligência, ou a chave de que o Google ou a OpenAI precisa.

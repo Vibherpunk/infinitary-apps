@@ -7,6 +7,9 @@ import {
   LIVE_VOICE_APPROVAL_VERSION,
   LIVE_VOICE_GROK_PROVIDER,
   LIVE_VOICE_SOURCES,
+  VIBHERPUNK_PROVIDER_ID,
+  VIBHERPUNK_VOICE_MODEL,
+  VIBHERPUNK_VOICE_NAME,
   type LiveVoiceCatalog,
   type LiveVoiceCatalogVoice,
   type LiveVoiceCheck,
@@ -119,7 +122,7 @@ export const LIVE_VOICE_CHECK_PURPOSE = "live-voice-check";
  * How long each voice's sessions may last and its handles resume, from each
  * provider's own pages (docs/live-voice.md, "A quiet call"). Nova Sonic moves
  * to a new stream itself before its eight minutes, and OpenAI names no limit
- * for GPT-Live.
+ * for GPT-Live. The local Vibherpunk Audio lane keeps one session per call.
  */
 export function voiceLimits(pick: LiveVoicePick): VoiceLimits {
   switch (pick.source) {
@@ -135,6 +138,8 @@ export function voiceLimits(pick: LiveVoicePick): VoiceLimits {
       // two hours after the session, one on Google's newest model.
       return { sessionMs: TOKEN_LIFE_MS, resumeMs: 50 * 60_000 };
     case "bedrock":
+      return {};
+    case "vibherpunk":
       return {};
   }
 }
@@ -185,6 +190,26 @@ export type LiveVoiceModelsOptions = {
     key(accountId: string): Promise<string | undefined>;
     /** OpenRouter's realtime address, or a stand-in's. */
     url?: string;
+  };
+  /**
+   * The local Vibherpunk Audio lane on this computer, when the app runs
+   * with it (docs/live-voice/vibherpunk-audio.md). Absent on builds and
+   * journeys that do not wire it, so the source lists as locked.
+   */
+  vibherpunk?: {
+    /** Whether the lane answers now; the list and opens ask again each time. */
+    reachable(): Promise<boolean>;
+    /**
+     * Opens one local session on the pick. The owner keeps the sidecar
+     * addresses inside and opens only loopback connections.
+     */
+    session(
+      pick: LiveVoicePick,
+      setup: VoiceSetup,
+      events: VoiceEvents,
+      carry?: Carry,
+      fields?: SessionFields,
+    ): Promise<VoiceSession>;
   };
   /** Google's API host, as `https://…`, whose WebSocket address the call opens. */
   geminiUrl: string;
@@ -290,6 +315,7 @@ const NAMED_VOICES: Record<
   openai: OPENAI_VOICE_MODELS,
   bedrock: NOVA_VOICE_MODELS,
   openrouter: [{ model: OPENROUTER_GROK_VOICE_MODEL, name: GROK_VOICE_NAME }],
+  vibherpunk: [{ model: VIBHERPUNK_VOICE_MODEL, name: VIBHERPUNK_VOICE_NAME }],
 };
 
 /** Why Google's row offers nothing, for each way its list could not be read. */
@@ -318,6 +344,8 @@ export class LiveVoiceModels {
   private bedrock: { accountId: string; place: BedrockVoicePlace } | undefined;
   /** Why no Bedrock account in use opens a stream, as its saved settings last read. */
   private bedrockMiss: BedrockVoiceMiss | undefined;
+  /** Whether the local Vibherpunk Audio lane answered its last probe, as the list last read. */
+  private vibherpunkUp = false;
   /** The newest pick's test call and the model it tried, kept together until the next write. */
   private lastCheck: { check: LiveVoiceCheck; tried: LiveVoicePick } | undefined;
   private writes = 0;
@@ -339,7 +367,22 @@ export class LiveVoiceModels {
 
   /** Reads again what the list needs from outside this process's memory; never throws. */
   async refresh(): Promise<void> {
-    await Promise.all([this.refreshGemini(), this.refreshOpenAi(), this.refreshBedrock()]);
+    await Promise.all([
+      this.refreshGemini(),
+      this.refreshOpenAi(),
+      this.refreshBedrock(),
+      this.refreshVibherpunk(),
+    ]);
+  }
+
+  /** Whether the local Vibherpunk Audio lane answers now; unwired builds have none. */
+  private async refreshVibherpunk(): Promise<void> {
+    const lane = this.options.vibherpunk;
+    if (!lane) {
+      this.vibherpunkUp = false;
+      return;
+    }
+    this.vibherpunkUp = await lane.reachable().catch(() => false);
   }
 
   /** Whether OpenAI still takes the kept key: only its refusal of the key itself says rejected. */
@@ -431,6 +474,9 @@ export class LiveVoiceModels {
             }),
           ]
         : []),
+      ...(this.vibherpunkUp
+        ? [mark({ source: "vibherpunk", model: VIBHERPUNK_VOICE_MODEL, name: VIBHERPUNK_VOICE_NAME })]
+        : []),
     ];
   }
 
@@ -495,6 +541,10 @@ export class LiveVoiceModels {
       }
       case "openrouter":
         return accountLock(this.options.openRouter.accounts());
+      case "vibherpunk":
+        // The lane lists one voice while it answers and offers none while it
+        // is down or unwired, with no sign-in to name.
+        return this.options.vibherpunk ? "unreachable" : "no-account";
     }
   }
 
@@ -829,6 +879,32 @@ export class LiveVoiceModels {
         return this.openOpenAi(pick.model, setup, events, carry, fields);
       case "openrouter":
         return this.openOpenRouter(pick.model, setup, events, carry, fields);
+      case "vibherpunk":
+        return this.openVibherpunk(pick.model, setup, events, carry, fields);
+    }
+  }
+
+  private async openVibherpunk(
+    model: string,
+    setup: VoiceSetup,
+    events: VoiceEvents,
+    carry: Carry | undefined,
+    fields: SessionFields,
+  ): Promise<OpenedVoice> {
+    const lane = this.options.vibherpunk;
+    if (!lane) throw new NoVoice({ outcome: "unreachable", reason: "no-account" });
+    await this.refreshVibherpunk();
+    if (!this.vibherpunkUp) throw new NoVoice({ outcome: "unreachable", reason: "network" });
+    try {
+      const session = await lane.session({ source: "vibherpunk", model }, setup, events, carry, fields);
+      return {
+        session,
+        model: { provider: VIBHERPUNK_PROVIDER_ID, id: model },
+        talks: true,
+      };
+    } catch (error) {
+      if (error instanceof NoVoice) throw error;
+      throw new NoVoice({ outcome: "unreachable", reason: "network" }, { cause: error });
     }
   }
 

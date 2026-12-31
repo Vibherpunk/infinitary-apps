@@ -117,6 +117,7 @@ Dort steht jeder Anbieter, über den Infinitary einen Anruf führen kann, ob du 
 - **OpenAI**: GPT-Live und GPT-Realtime, mit einem OpenAI-API-Schlüssel, den du dort hinzufügst, oder einer [eigenen API](/de/subscriptions-and-quota/#custom-api), die deinen OpenAI-Schlüssel unter `https://api.openai.com/v1` nutzt. Ein Codex-Abo umfasst sie nicht.
 - **Amazon Bedrock**: Nova 2.5 Sonic und Nova 2 Sonic, mit einer Amazon-Bedrock-Anmeldung, die ein AWS-Profil in einer Region verwendet, in der Nova Sonic angeboten wird.
 - **OpenRouter**: Grok Voice über OpenRouter, mit einer OpenRouter-Anmeldung.
+- **Dieser Computer**: Vibherpunk Audio, mit den dort laufenden Whisper- und Qwen3-TTS-Seitendiensten. Es kostet nichts extra, und der Anruf verlässt diesen Computer nie.
 
 Jede Stimme, die du wählen kannst, sagt, was sie bei einem Anruf kann und wer dafür bezahlt.
 Ein Anbieter, den du noch nicht nutzen kannst, sagt, was er braucht und warum eine Anmeldung, die du schon hast, nicht zählt, und hat eine Schaltfläche, die den Schritt startet: eine Anmeldung unter Intelligenz oder den Schlüssel, den Google oder OpenAI braucht.

@@ -196,7 +196,7 @@ Veja [Um cartão que usa sua câmera ou seu microfone](/pt-br/cards-and-decision
 ## Ligações com o seu imediato {#calls-with-your-first-mate}
 
 Uma ligação envia a sua voz enquanto você fala.
-Durante uma ligação que você iniciou, o que você diz, o título, o texto e as opções do cartão à sua frente, o título, o título da tarefa e a chave da tarefa de cada cartão aberto e as respostas faladas do seu imediato vão para o modelo de voz ao vivo que você escolheu, com o seu próprio login ou chave: para a xAI no Grok Voice, o Google no Gemini, a OpenAI no GPT-Live e no GPT-Realtime, a Amazon no Nova Sonic, ou o OpenRouter, que os repassa à xAI.
+Durante uma ligação que você iniciou, o que você diz, o título, o texto e as opções do cartão à sua frente, o título, o título da tarefa e a chave da tarefa de cada cartão aberto e as respostas faladas do seu imediato vão para o modelo de voz ao vivo que você escolheu, com o seu próprio login ou chave: para a xAI no Grok Voice, o Google no Gemini, a OpenAI no GPT-Live e no GPT-Realtime, a Amazon no Nova Sonic, ou o OpenRouter, que os repassa à xAI. Uma ligação em Vibherpunk Audio não envia nada para fora: suas palavras ficam nesse computador, onde a pista as transforma em palavras e lê as respostas em voz alta.
 O GPT-Live, que só conversa, não recebe a lista dos seus cartões abertos.
 Escolher um modelo também faz uma breve ligação de teste, que envia palavras fixas, não a sua voz.
 **Ouvir**, nos ajustes da voz, também envia palavras fixas, não a sua voz, e só na primeira vez de cada voz e ritmo.

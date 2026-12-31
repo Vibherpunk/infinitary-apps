@@ -30,8 +30,8 @@ The first mate's computer sends the list as the view's `sources` (`LiveVoiceMode
 - **Ready**, with its voices as radio rows under **Calls off**.
   Each row says what the voice can do on a call (`liveVoiceMoves`, `src/shared/liveVoice.ts`: `full` moves through cards, answers them and confirms held buttons; `answers` leaves held buttons to the click; `talks` makes no move) and who pays for it.
   Calls read `namesTurns` from the same rule, so the row and the call agree.
-- **Locked**, with the voices it would offer (Gemini's names come from Google only with a key, so its row reads "Gemini live voices"), what it needs, and a closed reason code read only from typed facts: `no-account`, `key-only` (a Grok API key), `paused`, `signed-out`, `no-key`, `key-rejected`, `no-storage`, `other-plan` (a Codex subscription), `no-profile` (a Bedrock key without an AWS profile), `region`, `custom-address` (an organization's own Bedrock address, or a connection on OpenAI's host at another address) and `key-command`.
-  A reason other than `no-account` and Gemini's `no-key` shows as one line saying why a sign-in the person has does not count;
+- **Locked**, with the voices it would offer (Gemini's names come from Google only with a key, so its row reads "Gemini live voices"), what it needs, and a closed reason code read only from typed facts: `no-account`, `key-only` (a Grok API key), `paused`, `signed-out`, `no-key`, `key-rejected`, `no-storage`, `other-plan` (a Codex subscription), `no-profile` (a Bedrock key without an AWS profile), `region`, `custom-address` (an organization's own Bedrock address, or a connection on OpenAI's host at another address), `key-command`, and `unreachable` (the local lane's sidecars are down).
+  A reason other than `no-account` and Gemini's `no-key` shows as one line saying why a sign-in the person has does not count, or for the lane why its sidecars do not answer;
   Google's four more say why its list could not be read (`docs/live-voice/gemini-list.md`).
   One button starts the unlock:
   Grok,
@@ -64,9 +64,10 @@ A source is ready while these sign-ins and keys reach its voices (`LiveVoiceMode
   while an OpenAI key is kept for Live voice (`docs/live-voice/openai-key.md`) or a custom API saved for OpenAI's own address with a key is on ("OpenAI" below).
 - **Nova 2.5 Sonic** and **Nova 2 Sonic**, while an Amazon Bedrock account that can open Nova's stream is on ("Nova Sonic" below).
 - **Grok Voice through OpenRouter** (`x-ai/grok-voice`), while an OpenRouter account is on and not known to be signed out ("OpenRouter" below).
+- **Vibherpunk Audio** (`vibherpunk-audio-local`), while the first mate computer's own Whisper and Qwen3-TTS sidecars answer on loopback (`docs/live-voice/vibherpunk-audio.md`). No sign-in and no key: a build that does not wire the lane locks the source with `no-account`.
 
 OpenAI's, Amazon's and OpenRouter's model lists say nothing of who may open these voices, so the app names them itself and the pick's test call says whether the account may use one.
-A view from before these sources reads the list without them (`liveVoiceSourcesFor`, `src/core/connection/liveVoiceSourcesCompatibility.ts`).
+A view from before these sources reads the list without them (`liveVoiceSourcesFor`, `src/core/connection/liveVoiceSourcesCompatibility.ts`); the lane's own part is stripped for views before its change in the same place (`live-voice-vibherpunk.md`).
 
 A pick is kept only after two things:
 

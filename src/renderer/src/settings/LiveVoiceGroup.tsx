@@ -136,6 +136,7 @@ const PRICE: Record<LiveVoiceSource, () => string> = {
   openai: m.settingsLiveVoicePriceOpenai,
   bedrock: m.settingsLiveVoicePriceBedrock,
   openrouter: m.settingsLiveVoicePriceOpenrouter,
+  vibherpunk: m.settingsLiveVoicePriceVibherpunk,
 };
 
 /** Whether an OpenAI key can be kept by itself: not on a computer from before it, or with no Secrets. */
@@ -163,6 +164,8 @@ function needOf(source: LiveVoiceSource, openAiKeyAlone: boolean): string {
       return m.settingsLiveVoiceNeedBedrock({ regions: formatList(NOVA_VOICE_REGIONS) });
     case "openrouter":
       return m.settingsLiveVoiceNeedOpenrouter();
+    case "vibherpunk":
+      return m.settingsLiveVoiceNeedVibherpunk();
   }
 }
 
@@ -208,6 +211,8 @@ function whyOf(source: LiveVoiceSource, reason: LiveVoiceLock): string | undefin
       return m.settingsLiveVoiceWhyListUnreachable();
     case "list-failed":
       return m.settingsLiveVoiceWhyListFailed();
+    case "unreachable":
+      return source === "vibherpunk" ? m.settingsLiveVoiceWhyUnreachable() : undefined;
   }
 }
 
@@ -229,6 +234,9 @@ function unlockWords(source: LiveVoiceSource, reason: LiveVoiceLock): string | u
       return m.settingsLiveVoiceUnlockBedrock();
     case "openrouter":
       return m.settingsLiveVoiceUnlockOpenrouter();
+    case "vibherpunk":
+      // The local lane has no unlock step here: running its sidecars unlocks it.
+      return undefined;
   }
 }
 

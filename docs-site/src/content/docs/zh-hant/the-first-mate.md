@@ -117,6 +117,7 @@ Gemini 的即時模型和 Nova Sonic 不會標出你每次發言從哪裡開始�
 - **OpenAI**：GPT-Live 和 GPT-Realtime，需要你在這裡加入的 OpenAI API 金鑰，或在 `https://api.openai.com/v1` 使用你的 OpenAI 金鑰的[自訂 API](/zh-hant/subscriptions-and-quota/#custom-api)。Codex 訂閱方案不包含它們。
 - **Amazon Bedrock**：Nova 2.5 Sonic 和 Nova 2 Sonic，需要一個使用 AWS 設定檔的 Amazon Bedrock 登入，且該設定檔所在區域提供 Nova Sonic。
 - **OpenRouter**：透過 OpenRouter 的 Grok Voice，需要 OpenRouter 登入。
+- **本機**：正在執行 Whisper 和 Qwen3-TTS 輔助服務的 Vibherpunk Audio。不產生額外費用，通話不會離開該電腦。
 
 每個可選的聲音都會說明它在通話中能做什麼，以及由誰付費。
 還不能使用的供應商會說明它需要什麼、為什麼你已有的登入不算數，並提供一個開始這一步的按鈕：在智慧中登入，或加入 Google 或 OpenAI 所需的金鑰。

@@ -59,6 +59,12 @@ const GROK_ONLY: LiveVoiceView = {
       reason: "no-account",
       voices: [{ model: "x-ai/grok-voice", name: "Grok Voice", moves: "full" }],
     },
+    {
+      source: "vibherpunk",
+      state: "locked",
+      reason: "unreachable",
+      voices: [{ model: "vibherpunk-audio-local", name: "Vibherpunk Audio", moves: "talks" }],
+    },
   ],
 };
 
@@ -91,7 +97,7 @@ const redrawn = (view: LiveVoiceView) => {
 const unlock = (source: string) => shown(`[data-live-voice-unlock="${source}"]`);
 const text = (selector: string) => document.querySelector(selector)?.textContent ?? "";
 
-test("a Grok subscription alone lists four more providers, each saying what it needs with one step", async () => {
+test("a Grok subscription alone lists five more providers, each saying what it needs with one step", async () => {
   await shown('[data-live-voice-voice="xai/grok-voice-latest"]');
   expect(
     [...document.querySelectorAll<HTMLElement>("[data-live-voice-source]")].map((section) => [
@@ -104,6 +110,7 @@ test("a Grok subscription alone lists four more providers, each saying what it n
     ["openai", "locked"],
     ["bedrock", "locked"],
     ["openrouter", "locked"],
+    ["vibherpunk", "locked"],
   ]);
   expect(
     [...document.querySelectorAll<HTMLElement>("[data-live-voice-unlock]")].map((button) => [

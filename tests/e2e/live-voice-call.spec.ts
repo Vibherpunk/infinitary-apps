@@ -314,7 +314,7 @@ test("Live voice lists every provider with no voice to pick, and a sign-in turne
         .evaluateAll((sections) =>
           sections.map((section) => section.getAttribute("data-live-voice-source")),
         ),
-    ).resolves.toEqual(["xai", "gemini", "openai", "bedrock", "openrouter"]);
+    ).resolves.toEqual(["xai", "gemini", "openai", "bedrock", "openrouter", "vibherpunk"]);
     await expect(group.locator('[data-state="ready"]')).toHaveCount(0);
     await expect(grok.locator('[data-live-voice-locked="paused"]')).toContainText(
       m.settingsLiveVoiceWhyPaused({ provider: "Grok" }),

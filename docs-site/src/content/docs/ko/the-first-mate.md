@@ -117,6 +117,7 @@ GPT-Live를 뺀 모든 라이브 음성 모델에서 돼요. GPT-Live는 말만 
 - **OpenAI**: 그곳에서 추가하는 OpenAI API 키나, `https://api.openai.com/v1`에서 OpenAI 키를 쓰는 [사용자 지정 API](/ko/subscriptions-and-quota/#custom-api)가 있으면 GPT-Live와 GPT-Realtime. Codex 구독에는 포함되지 않아요.
 - **Amazon Bedrock**: Nova Sonic을 제공하는 리전의 AWS 프로필을 쓰는 Amazon Bedrock 로그인이 있으면 Nova 2.5 Sonic과 Nova 2 Sonic.
 - **OpenRouter**: OpenRouter 로그인이 있으면 OpenRouter를 거치는 Grok Voice.
+- **이 컴퓨터**: Whisper 및 Qwen3-TTS 사이드카가 실행 중인 Vibherpunk Audio. 추가 비용 없이 통화가 그 컴퓨터를 떠나지 않아요.
 
 고를 수 있는 목소리마다 통화에서 무엇을 할 수 있는지와 요금을 누가 내는지 나와요.
 아직 쓸 수 없는 제공자에는 무엇이 필요한지, 이미 있는 로그인이 왜 해당되지 않는지가 나오고, 그 단계를 시작하는 버튼이 하나 있어요. 지능에서 하는 로그인, 또는 Google이나 OpenAI에 필요한 키 추가예요.

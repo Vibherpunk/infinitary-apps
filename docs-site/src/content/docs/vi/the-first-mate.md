@@ -117,6 +117,7 @@ Danh sách gồm mọi nhà cung cấp mà Infinitary có thể giữ cuộc g�
 - **OpenAI**: GPT-Live và GPT-Realtime, với khóa API OpenAI bạn thêm tại đó, hoặc một [API tùy chỉnh](/vi/subscriptions-and-quota/#custom-api) dùng khóa OpenAI của bạn tại `https://api.openai.com/v1`. Gói đăng ký Codex không bao gồm chúng.
 - **Amazon Bedrock**: Nova 2.5 Sonic và Nova 2 Sonic, với đăng nhập Amazon Bedrock dùng một hồ sơ AWS ở vùng có Nova Sonic.
 - **OpenRouter**: Grok Voice qua OpenRouter, với đăng nhập OpenRouter.
+- **Máy tính này**: Vibherpunk Audio với các dịch vụ phụ Whisper và Qwen3-TTS đang chạy. Không tốn thêm gì và cuộc gọi không bao giờ rời khỏi máy tính đó.
 
 Mỗi giọng bạn có thể chọn đều cho biết nó làm được gì trong cuộc gọi và ai trả tiền cho nó.
 Một nhà cung cấp bạn chưa dùng được sẽ cho biết nó cần gì, vì sao một đăng nhập bạn đã có không được tính, và có một nút để bắt đầu bước đó: một đăng nhập trong Trí tuệ, hoặc khóa mà Google hay OpenAI cần.

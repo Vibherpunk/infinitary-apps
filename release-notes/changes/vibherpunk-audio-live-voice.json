@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "vibherpunk-audio-live-voice",
+      "kind": "feature",
+      "area": "settings",
+      "title": "Call your first mate on Vibherpunk Audio, on this computer",
+      "body": "Settings → Intelligence → Models → Live voice lists Vibherpunk Audio beside the cloud voices. It hears you through this computer's own Whisper sidecar and speaks through its Qwen3-TTS sidecar, with no sign-in, no key and no cost beyond the computer. Your words stay on this computer, and a call's audio is never kept. Start the lane's two sidecars when its row says it is not running, then open Settings again to pick it.",
+      "noPicture": "A still cannot show that a call stays on this computer; the release note and the docs page say what leaves and what stays.",
+      "docsSite": ["the-first-mate", "what-leaves-your-computer"],
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

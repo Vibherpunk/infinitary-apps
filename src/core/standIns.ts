@@ -126,6 +126,10 @@ export type StandIns = {
   liveVoiceGeminiUrl?: string;
   /** OpenAI's live voice address, as `ws://…/v1`, for a stand-in voice. */
   liveVoiceOpenAiUrl?: string;
+  /** The local lane's Whisper sidecar address, as `http://…`, for a stand-in lane. */
+  vibherpunkAsrUrl?: string;
+  /** The local lane's Qwen3-TTS sidecar address, as `http://…`, for a stand-in lane. */
+  vibherpunkTtsUrl?: string;
   /** xAI's API for the crew's videos, as `http://…/v1` (docs/video-generation.md). */
   grokVideoUrl?: string;
   /** How long a call stays quiet before its session closes, for a journey's own pace. */
@@ -250,6 +254,8 @@ export function readStandIns(
     liveVoiceGrokUrl: text(env, "LIVE_VOICE_GROK_URL"),
     liveVoiceGeminiUrl: text(env, "LIVE_VOICE_GEMINI_URL"),
     liveVoiceOpenAiUrl: text(env, "LIVE_VOICE_OPENAI_URL"),
+    vibherpunkAsrUrl: text(env, "VIBHERPUNK_ASR_URL"),
+    vibherpunkTtsUrl: text(env, "VIBHERPUNK_TTS_URL"),
     ...(liveVoiceQuietMs > 0 ? { liveVoiceQuietMs } : {}),
     openRouterDecisionsBaseUrl: text(env, "OPENROUTER_DECISIONS_BASE_URL"),
     openCodeGoDecisionsBaseUrl: text(env, "OPENCODE_GO_DECISIONS_BASE_URL"),

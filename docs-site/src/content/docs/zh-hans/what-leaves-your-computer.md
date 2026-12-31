@@ -197,7 +197,7 @@ Infinitary 每天读取一次大家共享的面板和操作手册的公开列表
 ## 与大副通话 {#calls-with-your-first-mate}
 
 通话时，你说话的声音会随说随发送出去。
-在你发起的通话期间，你说的话、你面前卡片的标题、文字和选项，你每张打开的卡片的标题、任务标题和任务编号，以及你的大副的语音回复，会凭你自己的登录或密钥发送给你选择的实时语音模型：Grok Voice 发送到 xAI，Gemini 发送到 Google，GPT-Live 和 GPT-Realtime 发送到 OpenAI，Nova Sonic 发送到 Amazon，或者发送到 OpenRouter，再由它转交给 xAI。
+在你发起的通话期间，你说的话、你面前卡片的标题、文字和选项，你每张打开的卡片的标题、任务标题和任务编号，以及你的大副的语音回复，会凭你自己的登录或密钥发送给你选择的实时语音模型：Grok Voice 发送到 xAI，Gemini 发送到 Google，GPT-Live 和 GPT-Realtime 发送到 OpenAI，Nova Sonic 发送到 Amazon，或者发送到 OpenRouter，再由它转交给 xAI。Vibherpunk Audio 通话不向外发送任何内容：你的话留在该电脑上，通道在那里把它们转成文字并朗读回复。
 只会说话的 GPT-Live 不会收到你打开的卡片列表。
 选择模型时还会进行一次简短的测试通话，发送的是固定的文字，而不是你的声音。
 声音设置中的“**试听**”发送的也是固定的文字，而不是你的声音，并且每种声音和语速只在第一次发送。

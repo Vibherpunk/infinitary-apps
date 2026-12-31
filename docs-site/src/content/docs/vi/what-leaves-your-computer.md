@@ -196,7 +196,7 @@ Xem [Thẻ dùng camera hoặc micro của bạn](/vi/cards-and-decisions/#a-car
 ## Cuộc gọi với thuyền phó của bạn {#calls-with-your-first-mate}
 
 Cuộc gọi gửi giọng nói của bạn đi trong lúc bạn nói.
-Trong lúc một cuộc gọi do bạn bắt đầu đang diễn ra, những gì bạn nói, tiêu đề, nội dung và các lựa chọn của thẻ trước mặt bạn, tiêu đề, tên tác vụ và mã khóa tác vụ của từng thẻ đang mở, cùng các câu trả lời bằng lời của thuyền phó sẽ được gửi đến mô hình giọng nói trực tiếp bạn đã chọn, bằng đăng nhập hoặc khóa của chính bạn: đến xAI với Grok Voice, Google với Gemini, OpenAI với GPT-Live và GPT-Realtime, Amazon với Nova Sonic, hoặc OpenRouter, rồi OpenRouter chuyển tiếp đến xAI.
+Trong lúc một cuộc gọi do bạn bắt đầu đang diễn ra, những gì bạn nói, tiêu đề, nội dung và các lựa chọn của thẻ trước mặt bạn, tiêu đề, tên tác vụ và mã khóa tác vụ của từng thẻ đang mở, cùng các câu trả lời bằng lời của thuyền phó sẽ được gửi đến mô hình giọng nói trực tiếp bạn đã chọn, bằng đăng nhập hoặc khóa của chính bạn: đến xAI với Grok Voice, Google với Gemini, OpenAI với GPT-Live và GPT-Realtime, Amazon với Nova Sonic, hoặc OpenRouter, rồi OpenRouter chuyển tiếp đến xAI. Cuộc gọi trên Vibherpunk Audio không gửi gì ra ngoài: lời của bạn ở lại trên máy tính đó, nơi làn biến chúng thành chữ và đọc to câu trả lời.
 GPT-Live, vốn chỉ nói chuyện, không nhận danh sách các thẻ đang mở của bạn.
 Việc chọn một mô hình cũng thực hiện một cuộc gọi thử ngắn, gửi những lời cố định chứ không phải giọng nói của bạn.
 **Nghe thử** trong phần thiết lập giọng cũng gửi những lời cố định chứ không phải giọng nói của bạn, và chỉ trong lần đầu cho mỗi giọng và tốc độ.

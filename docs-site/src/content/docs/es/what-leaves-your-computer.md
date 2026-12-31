@@ -196,7 +196,7 @@ Consulta [Una tarjeta que usa tu cámara o tu micrófono](/es/cards-and-decision
 ## Llamadas con tu primer oficial {#calls-with-your-first-mate}
 
 Una llamada envía tu voz mientras hablas.
-Mientras dura una llamada que iniciaste, lo que dices, el título, el texto y las opciones de la tarjeta que tienes delante, el título, el título de la tarea y la clave de la tarea de cada una de tus tarjetas abiertas, y las respuestas habladas de tu primer oficial van al modelo de voz en vivo que elegiste, con tu propio inicio de sesión o tu clave: a xAI para Grok Voice, a Google para Gemini, a OpenAI para GPT-Live y GPT-Realtime, a Amazon para Nova Sonic, o a OpenRouter, que los pasa a xAI.
+Mientras dura una llamada que iniciaste, lo que dices, el título, el texto y las opciones de la tarjeta que tienes delante, el título, el título de la tarea y la clave de la tarea de cada una de tus tarjetas abiertas, y las respuestas habladas de tu primer oficial van al modelo de voz en vivo que elegiste, con tu propio inicio de sesión o tu clave: a xAI para Grok Voice, a Google para Gemini, a OpenAI para GPT-Live y GPT-Realtime, a Amazon para Nova Sonic, o a OpenRouter, que los pasa a xAI. Una llamada en Vibherpunk Audio no envía nada fuera: tus palabras se quedan en esa computadora, donde el carril las convierte en palabras y lee las respuestas en voz alta.
 GPT-Live, que solo habla, no recibe la lista de tus tarjetas abiertas.
 Elegir un modelo también hace una breve llamada de prueba, que envía palabras fijas, no tu voz.
 **Escuchar**, en los ajustes de la voz, también envía palabras fijas, no tu voz, y solo la primera vez con cada voz y ritmo.

@@ -117,6 +117,7 @@ On y trouve chaque fournisseur par lequel Infinitary peut tenir un appel, que vo
 - **OpenAI** : GPT-Live et GPT-Realtime, avec une clé API OpenAI que vous y ajoutez, ou une [API personnalisée](/fr/subscriptions-and-quota/#custom-api) qui utilise votre clé OpenAI à `https://api.openai.com/v1`. Un abonnement Codex ne les inclut pas.
 - **Amazon Bedrock** : Nova 2.5 Sonic et Nova 2 Sonic, avec une connexion Amazon Bedrock qui utilise un profil AWS dans une région où Nova Sonic est proposé.
 - **OpenRouter** : Grok Voice via OpenRouter, avec une connexion OpenRouter.
+- **Cet ordinateur** : Vibherpunk Audio, avec les services auxiliaires Whisper et Qwen3-TTS qui y tournent. Sans coût supplémentaire, et l’appel ne quitte jamais cet ordinateur.
 
 Chaque voix que vous pouvez choisir indique ce qu’elle sait faire pendant un appel et qui le paie.
 Un fournisseur que vous ne pouvez pas encore utiliser indique ce qu’il lui faut, pourquoi une connexion que vous avez déjà ne compte pas, et propose un bouton qui lance l’étape : une connexion dans Intelligence, ou la clé dont Google ou OpenAI a besoin.
