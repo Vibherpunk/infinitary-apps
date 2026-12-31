@@ -1,4 +1,4 @@
-import { pacedSetup, wholeResult } from "../prompts/liveVoiceCall";
+import { wholeResult } from "../prompts/liveVoiceCall";
 import { CALL_AUDIO_OUT_RATE } from "@shared/liveVoice";
 import {
   type Carry,
@@ -7,7 +7,6 @@ import {
   type VoiceEvents,
   type VoiceSession,
   type VoiceSetup,
-  VOICE_INPUT_RATE,
   VoiceUnreachable,
 } from "./voiceSession";
 
@@ -84,11 +83,10 @@ export function openVibherpunkVoice(input: {
 }): VoiceSession {
   const times = { ...TIMES, ...input.times };
   const { events } = input;
-  const setup = input.fields?.speaker
-    ? input.setup
-    : input.fields?.pace && input.fields.pace !== "standard"
-      ? pacedSetup(input.setup, input.fields.pace)
-      : input.setup;
+  // The lane's voice is fixed and its pace and wait are asked for in the
+  // instructions the caller already wrote (`setup.marking`, `pacedSetup`
+  // at the call service), since its sidecars take no speaker or rate:
+  // no setup is read here.
   let closed = false;
   const said: Said[] = [...(input.carry?.said ?? [])];
   // The request ids the lane handed out, in order; results answer them the same way.
@@ -144,9 +142,8 @@ export function openVibherpunkVoice(input: {
       // A tenth of a second of the person's speech at a time, as the window captures it.
       buffer.push(pcm);
     },
-    // The card note and the cards list ride the test call's typed words on the
-    // local lane, since it has no instructions channel of its own: the card
-    // in front and the list travel as text the session answers without work.
+    // The card rides the call the quiet session keeps (`Calls`), as on any
+    // voice: the session keeps no card of its own, so it needs none here.
     setCard(note: string | undefined, nextCards?: string) {
       void note;
       void nextCards;
@@ -182,7 +179,6 @@ export function openVibherpunkVoice(input: {
     },
   };
 
-  void setup;
   return session;
 }
 
